@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025年度工作汇报总结-马莎莎
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+            background-size: cover;
+            animation: gradientShift 15s ease infinite;
+        }
+        .line-clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+        .expanded .line-clamp-2 { display: block; -webkit-line-clamp: unset; }
+        .filter-active { background-color: #e74c3c !important; color: white !important; border-color: #e74c3c !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .task-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.6s ease forwards;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .task-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .task-card.expanded {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .floating-element {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+            width: 100px;
+            height: 100px;
+        }
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+            width: 60px;
+            height: 60px;
+        }
+        .floating-element:nth-child(4) {
+            top: 30%;
+            right: 25%;
+            animation-delay: 1s;
+            width: 80px;
+            height: 80px;
+        }
+        .floating-element:nth-child(5) {
+            bottom: 40%;
+            right: 10%;
+            animation-delay: 3s;
+            width: 50px;
+            height: 50px;
+        }
+        .floating-element:nth-child(6) {
+            top: 70%;
+            left: 15%;
+            animation-delay: 5s;
+            width: 70px;
+            height: 70px;
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- 浮动装饰元素 -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-white/30 sticky top-0 z-30 shadow-lg">
+        <div class="px-4 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-xl font-bold text-gray-900">2025年度工作汇报总结-马莎莎</h1>
+                <span class="text-xs font-medium text-blue-600 bg-blue-50/80 backdrop-blur-sm px-2 py-1 rounded">2025-12-24</span>
+            </div>
+            <!-- City Tabs -->
+            <div id="cityTabs" class="flex gap-2 mt-4 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="filterByCity('全部')" class="filter-active whitespace-nowrap px-4 py-1.5 rounded-full border border-gray-200/80 text-sm font-medium text-gray-600 bg-white/90 backdrop-blur-sm">全部</button>
+                <button onclick="filterByCity('深圳')" class="whitespace-nowrap px-4 py-1.5 rounded-full border border-gray-200/80 text-sm font-medium text-gray-600 bg-white/90 backdrop-blur-sm">深圳</button>
+                <button onclick="filterByCity('广州')" class="whitespace-nowrap px-4 py-1.5 rounded-full border border-gray-200/80 text-sm font-medium text-gray-600 bg-white/90 backdrop-blur-sm">广州</button>
+                <button onclick="filterByCity('北京')" class="whitespace-nowrap px-4 py-1.5 rounded-full border border-gray-200/80 text-sm font-medium text-gray-600 bg-white/90 backdrop-blur-sm">北京</button>
+                <button onclick="filterByCity('香港')" class="whitespace-nowrap px-4 py-1.5 rounded-full border border-gray-200/80 text-sm font-medium text-gray-600 bg-white/90 backdrop-blur-sm">香港</button>
+                <button onclick="filterByCity('saas')" class="whitespace-nowrap px-4 py-1.5 rounded-full border border-gray-200/80 text-sm font-medium text-gray-600 bg-white/90 backdrop-blur-sm">SaaS</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Summary -->
+    <div class="px-4 py-4 grid grid-cols-3 gap-3">
+        <div class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm text-center">
+            <p class="text-xs text-gray-500">已上线</p>
+            <p id="statDone" class="text-lg font-bold text-green-600">0</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm text-center">
+            <p class="text-xs text-gray-500">即将上线</p>
+            <p id="statUpcoming" class="text-lg font-bold text-blue-600">0</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-gray-100 shadow-sm text-center">
+            <p class="text-xs text-gray-500">规划中</p>
+            <p id="statPlanning" class="text-lg font-bold text-gray-400">0</p>
+        </div>
+    </div>
+
+    <!-- Chart Section (Only on "全部" tab) -->
+    <div id="chartContainer" class="px-4 py-4 mb-4">
+        <div class="bg-white/90 backdrop-blur-md rounded-xl p-4 shadow-lg">
+            <canvas id="cityChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Task List -->
+    <main id="taskContainer" class="px-4 space-y-4 pb-10">
+        <!-- Content injected by JS -->
+    </main>
+
+    <script>
+        const rawData = [
+            { city: "北京", date: "2025/1/17", title: "【北京A+】提供给CCHR公客池接口AGBJ-1083", desc: "" },
+            { city: "深圳", date: "2025/1/13", title: "增加盘源标签：V代好房标签展示及取数规则", desc: "来源于业务员跟业主签署的VIP代理盘源，方便在中原找房展示标识，同时方便业务员在A+筛选。" },
+            { city: "深圳", date: "2025/1/13", title: "取消盘源标签：限售与法定有效标签下线", desc: "因限售政策取消，且目前委托已改为住建委卖，旧标签不再适用。" },
+            { city: "深圳", date: "2025/1/13", title: "金销方案页面增加“装修信用贷”产品方案", desc: "" },
+            { city: "深圳", date: "2025/1/13", title: "租赁详情页复制房源ID由20位放开到36位", desc: "" },
+            { city: "深圳", date: "2025/3/4", title: "A+ max优化需求：自动发盘权限调整", desc: "如果委托人无权限，给到该房源开盘人发布；自动发布广告不考虑1:9。" },
+            { city: "深圳", date: "2025/3/4", title: "【广告管理】CS积分查询增加最高分明细", desc: "增加最高分人的工号、姓名、总分及明细显示。" },
+            { city: "深圳", date: "2025/3/4", title: "VR记录实勘新增摄影师工号推送CCAI", desc: "" },
+            { city: "深圳", date: "2025/3/4", title: "【安全中心】刷新部门权限按钮逻辑优化", desc: "增加锁定标志位，避免并发点击，判断逻辑在后台接口执行。" },
+            { city: "深圳", date: "2025/3/4", title: "启用已删除账号时更新登录时间并解绑设备", desc: "" },
+            { city: "深圳", date: "2025/3/20", title: "AMAX11109开盘联系人上限限制规则", desc: "" },
+            { city: "深圳", date: "2025/4/24", title: "房源列表搜索栏：类型改为多选并保留条件", desc: "默认选中二手盘+商住盘+上数盘。" },
+            { city: "深圳", date: "2025/4/24", title: "租客信息管理：详情页增加租赁TAB页", desc: "支持租客姓名、电话、租期等增删改查，支持虚拟号拨打。" },
+            { city: "深圳", date: "2025/4/24", title: "租客清洗：洗客池导入来源添加导入租客", desc: "" },
+            { city: "深圳", date: "2025/5/26", title: "【深圳MAX】V代好房审核功能", desc: "" },
+            { city: "深圳", date: "2025/6/30", title: "租赁合同在线签署、支付及查看发票全流程", desc: "包含主合同、子合同、补充协议、解约协议等移动端操作。" },
+            { city: "深圳", date: "2025/7/23", title: "深圳MAX【电子支付】功能独立化", desc: "独立在线收款功能，增加客户端账单中心。" },
+            { city: "深圳", date: "2025/8/5", title: "封盘添加开盘审核及分片区自动清盘", desc: "允许跨战区跨业务类型带走资源。" },
+            { city: "深圳", date: "2025/9/8", title: "生成支付链接弹窗核对及联动校验", desc: "显示付款人、用途、金额，并提醒核实，限制输入类型。" },
+            { city: "深圳", date: "2025/11/6", title: "CCAI分销上数后返写A+及产证编号写入", desc: "成交客户写入业主栏，住建委卖审核通过后产证编号写入房源。" },
+            { city: "深圳", date: "2025/11/6", title: "住宅部跑盘账号管理系统", desc: "包含自动清理未登录/无量化/超期账号的JOB，以及重新开通间隔限制。" },
+            { city: "深圳", date: "2025/12/16", title: "跑盘人员密码同步SSO及真号查看权限", desc: "在角色和封盘上进行双重验证。" },
+            { city: "深圳", date: "2025/12/25", title: "紧急需求：双呼增加小号，按部门开启供应商选择", desc: "" },
+            { city: "深圳", date: "排期中", title: "房源上传视频规则修改：仅官网在线可传", desc: "" },
+            { city: "深圳", date: "排期中", title: "新增小区成交-成交价区分租售查询", desc: "" },
+            { city: "深圳", date: "排期中", title: "【深圳MAX】租赁合同线上自动化流程改造", desc: "包含补充协议增加、主合同排重、成交单匹配等5大项优化。" },
+            { city: "广州", date: "2025/1/6", title: "【广州移动A+】证书升级及客源修改日志", desc: "" },
+            { city: "广州", date: "2025/3/10", title: "房源详情增加跳转上传房管局二维码链接", desc: "" },
+            { city: "广州", date: "2025/11/11", title: "首页系统平台备注栏替换为合同入口", desc: "" },
+            { city: "广州", date: "2025/10/27", title: "【广州A+】AI房评及小红书渠道对接", desc: "" },
+            { city: "saas", date: "2025/1/14", title: "【SAAS移动A+】证书升级-沈阳等城市", desc: "" },
+            { city: "澳门", date: "2025/3/27", title: "【澳门A+】需求迭代批次", desc: "" },
+            { city: "香港", date: "2025/11/30", title: "【香港MAX】全模块功能支持", desc: "包含登录、首页、分佣、锁匙闸纸、楼主管理、客户维护等。" }
+        ];
+
+        const today = new Date('2025-12-24');
+
+        function calculateCityStats() {
+            const cityStats = {};
+            
+            rawData.forEach(task => {
+                const city = task.city;
+                if (!cityStats[city]) {
+                    cityStats[city] = { total: 0, done: 0, upcoming: 0, planning: 0 };
+                }
+                
+                cityStats[city].total++;
+                
+                if (task.date === "排期中") {
+                    cityStats[city].planning++;
+                } else {
+                    const taskDate = new Date(task.date);
+                    if (taskDate < today) {
+                        cityStats[city].done++;
+                    } else {
+                        cityStats[city].upcoming++;
+                    }
+                }
+            });
+            
+            return cityStats;
+        }
+        
+        let cityChart = null;
+        
+        function renderCityChart() {
+            const cityStats = calculateCityStats();
+            const cities = Object.keys(cityStats).sort();
+            const totals = cities.map(city => cityStats[city].total);
+            
+            const ctx = document.getElementById('cityChart').getContext('2d');
+            
+            // Destroy existing chart if it exists
+            if (cityChart) {
+                cityChart.destroy();
+            }
+            
+            cityChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: cities,
+                    datasets: [{
+                        label: '项目数量',
+                        data: totals,
+                        backgroundColor: [
+                            'rgba(231, 76, 60, 0.8)',
+                            'rgba(52, 152, 219, 0.8)',
+                            'rgba(46, 204, 113, 0.8)',
+                            'rgba(241, 196, 15, 0.8)',
+                            'rgba(155, 89, 182, 0.8)',
+                            'rgba(52, 73, 94, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(231, 76, 60, 1)',
+                            'rgba(52, 152, 219, 1)',
+                            'rgba(46, 204, 113, 1)',
+                            'rgba(241, 196, 15, 1)',
+                            'rgba(155, 89, 182, 1)',
+                            'rgba(52, 73, 94, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '各城市项目数量统计',
+                            font: {
+                                size: 16,
+                                weight: 'bold'
+                            }
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderTasks(filterCity = "全部") {
+            const container = document.getElementById('taskContainer');
+            container.innerHTML = '';
+            let counts = { done: 0, upcoming: 0, planning: 0 };
+            let index = 0;
+            
+            // Show/hide chart based on selected tab
+            const chartContainer = document.getElementById('chartContainer');
+            if (filterCity === "全部") {
+                chartContainer.style.display = 'block';
+                renderCityChart();
+            } else {
+                chartContainer.style.display = 'none';
+            }
+
+            rawData.forEach(task => {
+                if (filterCity !== "全部" && task.city !== filterCity) return;
+
+                let status = "";
+                let statusClass = "";
+                
+                if (task.date === "排期中") {
+                    status = "排期中";
+                    statusClass = "bg-gray-100 text-gray-500";
+                    counts.planning++;
+                } else {
+                    const taskDate = new Date(task.date);
+                    if (taskDate < today) {
+                        status = "已上线";
+                        statusClass = "bg-green-100 text-green-700";
+                        counts.done++;
+                    } else if (taskDate.getTime() === today.getTime()) {
+                        status = "今日上线";
+                        statusClass = "bg-orange-100 text-orange-700";
+                        counts.upcoming++;
+                    } else {
+                        status = "即将上线";
+                        statusClass = "bg-blue-100 text-blue-700";
+                        counts.upcoming++;
+                    }
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-white p-4 rounded-2xl shadow-sm border border-gray-100 task-card transition-all";
+                card.onclick = () => card.classList.toggle('expanded');
+                // 添加交错动画延迟效果
+                const delay = (index * 0.1).toFixed(2);
+                card.style.animationDelay = `${delay}s`;
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[10px] uppercase tracking-wider font-bold text-gray-400">${task.city}</span>
+                        <span class="text-[10px] font-mono text-gray-400">${task.date}</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-800 leading-snug">${task.title}</h3>
+                    ${task.desc ? `<p class="text-xs text-gray-500 mt-2 line-clamp-2">${task.desc}</p>` : ''}
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-[10px] px-2 py-1 rounded-md font-bold ${statusClass}">${status}</span>
+                        <svg class="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                `;
+                container.appendChild(card);
+                index++;
+            });
+
+            document.getElementById('statDone').innerText = counts.done;
+            document.getElementById('statUpcoming').innerText = counts.upcoming;
+            document.getElementById('statPlanning').innerText = counts.planning;
+        }
+
+        function filterByCity(city) {
+            document.querySelectorAll('#cityTabs button').forEach(btn => {
+                btn.classList.remove('filter-active');
+                if(btn.innerText === city) btn.classList.add('filter-active');
+            });
+            renderTasks(city);
+        }
+
+        // 初始化
+        renderTasks();
+    </script>
+</body>
+</html>
+```
+
